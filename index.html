@@ -221,6 +221,41 @@
   .toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px;align-items:center}
   .toast{background:var(--text);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13.5px;font-weight:650;box-shadow:var(--shadow);animation:pop .18s ease}
 
+  /* ---------- notifications ---------- */
+  .notif-wrap{position:relative}
+  .notif-btn{position:relative}
+  .notif-badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;
+    background:var(--q1);color:#fff;font-size:10.5px;font-weight:800;display:none;align-items:center;justify-content:center;
+    border:2px solid var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .notif-badge.show{display:flex}
+  .notif-panel{position:absolute;top:calc(100% + 10px);right:0;width:340px;max-width:calc(100vw - 24px);
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.22);
+    overflow:hidden;display:none;z-index:70;animation:pop .16s ease}
+  .notif-panel.open{display:block}
+  .notif-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .notif-head h3{margin:0;font-size:14px;font-weight:800}
+  .notif-head .notif-settings{margin-left:auto;width:30px;height:30px;font-size:15px}
+  .notif-head .notif-clear{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    padding:5px 10px;border-radius:9px}
+  .notif-list{max-height:380px;overflow:auto;display:flex;flex-direction:column}
+  .notif-item{display:flex;gap:11px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .14s;text-align:left;width:100%}
+  .notif-item:hover{background:var(--panel2)}
+  .notif-item.unread{background:var(--accent-soft)}
+  .notif-item .ni-ico{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:15px;
+    background:var(--panel2);border:1px solid var(--line)}
+  .notif-item.unread .ni-ico{background:var(--panel)}
+  .notif-item .ni-body{min-width:0;flex:1}
+  .notif-item .ni-title{font-size:13.5px;font-weight:650;line-height:1.35}
+  .notif-item .ni-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .notif-empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px}
+  .notif-empty .ne-ico{font-size:26px;display:block;margin-bottom:6px;opacity:.7}
+  .notif-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .notif-opt:last-child{border-bottom:0}
+  .notif-opt .no-label{font-size:13px;font-weight:650}
+  .notif-opt .no-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .notif-opt .toggle{flex:none;min-width:0;padding:7px 10px;font-size:12.5px}
+  .notif-opt select{padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:12.5px}
+
   .kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:800}
   .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13.5px}
   .help-grid div{display:flex;justify-content:space-between;gap:10px}
@@ -250,6 +285,21 @@
       <button role="tab" data-tab="plan" aria-selected="false">◷ Day plan</button>
       <button role="tab" data-tab="insights" aria-selected="false">◔ Insights</button>
     </nav>
+
+    <div class="notif-wrap">
+      <button class="icon-btn notif-btn" id="notifBtn" title="Notifications" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="notif-badge" id="notifBadge">0</span>
+      </button>
+      <div class="notif-panel" id="notifPanel" role="dialog" aria-label="Notifications">
+        <div class="notif-head">
+          <h3>Notifications</h3>
+          <button class="notif-clear" id="notifClear">Clear all</button>
+          <button class="icon-btn notif-settings" id="notifSettings" aria-label="Notification settings" title="Settings">⚙</button>
+        </div>
+        <div id="notifBody"></div>
+      </div>
+    </div>
 
     <button class="icon-btn" id="themeBtn" title="Toggle theme (T)" aria-label="Toggle theme">◐</button>
     <button class="btn primary" id="newBtn" title="New task (N)">
@@ -382,6 +432,7 @@
         <div><span>This help</span><span class="kbd">?</span></div>
         <div><span>Close dialog</span><span class="kbd">Esc</span></div>
         <div><span>Export backup</span><span class="kbd">E</span></div>
+        <div><span>Notifications</span><span class="kbd">🔔</span></div>
       </div>
       <p class="muted" style="font-size:12.5px;margin:14px 0 0">Tip: drag a card into another quadrant to re-classify it instantly.</p>
     </div>
@@ -427,6 +478,8 @@ function load() {
       d.theme = d.theme || 'light';
       d.focusLog = d.focusLog || {};
       d.settings = Object.assign({ focus: 25, short: 5, long: 15 }, d.settings || {});
+      d.notifications = Array.isArray(d.notifications) ? d.notifications : [];
+      d.notifSettings = Object.assign({ enabled: true, desktop: false, deadline: true, overdue: true, lead: 60, seen: {} }, d.notifSettings || {});
       return d;
     }
   } catch (e) { console.warn('load failed', e); }
@@ -435,7 +488,9 @@ function load() {
     categories: DEFAULT_CATS.slice(),
     theme: 'light',
     focusLog: {},
-    settings: { focus: 25, short: 5, long: 15 }
+    settings: { focus: 25, short: 5, long: 15 },
+    notifications: [],
+    notifSettings: { enabled: true, desktop: false, deadline: true, overdue: true, lead: 60, seen: {} }
   };
   save(seeded);
   return seeded;
@@ -1191,10 +1246,11 @@ function finishSession() {
     const t = db.tasks.find(x => x.id === timer.taskId);
     if (t) t.pomodoros = (t.pomodoros || 0) + 1;
     save(); renderStats();
-    toast('Focus session done — take a break ☕');
+    const ft = db.tasks.find(x => x.id === timer.taskId);
+    pushNotification('focus', 'Focus session done — take a break ☕', ft ? ft.title : `${Math.round(timer.total / 60)} min of focus`, { taskId: ft ? ft.id : null });
     setMode('short');
   } else {
-    toast('Break over — back to it 💪');
+    pushNotification('break', 'Break over — back to it 💪', 'Ready for the next focus session');
     setMode('focus');
   }
   renderAll();
@@ -1226,6 +1282,205 @@ $('#timerTask').onchange = e => { timer.taskId = e.target.value || null; };
 $('#startPause').onclick = () => timer.running ? stopTimer() : startTimer();
 $('#resetTimer').onclick = () => { stopTimer(); timer.left = timer.total; paintTimer(); };
 $$('.timer .modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+
+/* =========================================================
+   notifications
+   ========================================================= */
+const NOTIF_ICON = {
+  deadline: '⏰',
+  overdue: '🔥',
+  focus: '🍅',
+  break: '☕',
+  info: '🔔'
+};
+
+function unreadCount() {
+  return db.notifications.filter(n => !n.read).length;
+}
+
+function pushNotification(kind, title, meta, opts = {}) {
+  if (!db.notifSettings.enabled) return;
+  const n = {
+    id: uid(),
+    kind,
+    title,
+    meta: meta || '',
+    taskId: opts.taskId || null,
+    ts: Date.now(),
+    read: false
+  };
+  db.notifications.unshift(n);
+  if (db.notifications.length > 60) db.notifications.length = 60;
+  save();
+  updateNotifBadge();
+  if (ui.notifOpen) renderNotifPanel();
+  toast(title);
+  if (db.notifSettings.desktop && 'Notification' in window && Notification.permission === 'granted') {
+    try { new Notification(title, { body: meta || '', tag: n.id }); } catch (e) {}
+  }
+}
+
+function updateNotifBadge() {
+  const c = unreadCount();
+  const b = $('#notifBadge');
+  if (!b) return;
+  b.textContent = c > 99 ? '99+' : c;
+  b.classList.toggle('show', c > 0);
+  $('#notifBtn').setAttribute('aria-label', c ? `Notifications, ${c} unread` : 'Notifications');
+}
+
+function timeAgo(ts) {
+  const s = Math.round((Date.now() - ts) / 1000);
+  if (s < 60) return 'just now';
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.round(h / 24)}d ago`;
+}
+
+function notifItemHTML(n) {
+  const ico = NOTIF_ICON[n.kind] || NOTIF_ICON.info;
+  return `<button class="notif-item${n.read ? '' : ' unread'}" data-notif-id="${n.id}"${n.taskId ? ` data-task-id="${n.taskId}"` : ''}>
+    <span class="ni-ico">${ico}</span>
+    <span class="ni-body">
+      <div class="ni-title">${esc(n.title)}</div>
+      ${n.meta ? `<div class="ni-meta">${esc(n.meta)} · ${timeAgo(n.ts)}</div>` : `<div class="ni-meta">${timeAgo(n.ts)}</div>`}
+    </span>
+  </button>`;
+}
+
+function renderNotifPanel() {
+  const body = $('#notifBody');
+  if (ui.notifSettings) { renderNotifSettings(); return; }
+  const list = db.notifications;
+  if (!list.length) {
+    body.innerHTML = `<div class="notif-empty"><span class="ne-ico">🔕</span>You're all caught up.<br>Deadline and overdue alerts appear here.</div>`;
+    return;
+  }
+  body.innerHTML = `<div class="notif-list">${list.map(notifItemHTML).join('')}</div>`;
+}
+
+function renderNotifSettings() {
+  const s = db.notifSettings;
+  const body = $('#notifBody');
+  const canDesktop = 'Notification' in window;
+  const perm = canDesktop ? Notification.permission : 'unsupported';
+  body.innerHTML = `
+    <div class="notif-opt">
+      <div><div class="no-label">Notifications</div><div class="no-sub">Master switch</div></div>
+      <button class="toggle" id="nsEnabled" aria-pressed="${s.enabled}"><span class="sw"></span></button>
+    </div>
+    <div class="notif-opt">
+      <div><div class="no-label">Deadline alerts</div><div class="no-sub">Heads-up before a task is due</div></div>
+      <button class="toggle" id="nsDeadline" aria-pressed="${s.deadline}"><span class="sw"></span></button>
+    </div>
+    <div class="notif-opt">
+      <div><div class="no-label">Overdue alerts</div><div class="no-sub">When a task passes its deadline</div></div>
+      <button class="toggle" id="nsOverdue" aria-pressed="${s.overdue}"><span class="sw"></span></button>
+    </div>
+    <div class="notif-opt">
+      <div><div class="no-label">Remind me before</div><div class="no-sub">Lead time for deadline alerts</div></div>
+      <select id="nsLead">
+        ${[15, 30, 60, 120, 1440].map(m => `<option value="${m}"${s.lead === m ? ' selected' : ''}>${m < 60 ? m + ' min' : m === 1440 ? '1 day' : (m / 60) + ' hr'}</option>`).join('')}
+      </select>
+    </div>
+    <div class="notif-opt">
+      <div><div class="no-label">Desktop notifications</div><div class="no-sub">${perm === 'granted' ? 'Enabled' : perm === 'denied' ? 'Blocked in browser' : perm === 'unsupported' ? 'Not supported here' : 'Click to allow'}</div></div>
+      <button class="toggle" id="nsDesktop" aria-pressed="${s.desktop && perm === 'granted'}"${perm === 'unsupported' || perm === 'denied' ? ' disabled' : ''}><span class="sw"></span></button>
+    </div>`;
+}
+
+function toggleNotifPanel() {
+  ui.notifOpen = !ui.notifOpen;
+  ui.notifSettings = false;
+  $('#notifPanel').classList.toggle('open', ui.notifOpen);
+  $('#notifBtn').setAttribute('aria-expanded', String(ui.notifOpen));
+  if (ui.notifOpen) renderNotifPanel();
+}
+
+/* deadline / overdue watcher */
+function checkDeadlines() {
+  if (!db.notifSettings.enabled) return;
+  const now = Date.now();
+  const leadMs = db.notifSettings.lead * MIN;
+  db.tasks.forEach(t => {
+    if (t.status !== 'todo' || !t.deadline) return;
+    const due = new Date(t.deadline).getTime();
+    if (isNaN(due)) return;
+    const seen = db.notifSettings.seen;
+    if (db.notifSettings.overdue && now >= due && !seen['o:' + t.id]) {
+      seen['o:' + t.id] = now;
+      pushNotification('overdue', `Overdue: ${t.title}`, deadlineInfo(t).label, { taskId: t.id });
+    } else if (db.notifSettings.deadline && now < due && due - now <= leadMs && !seen['d:' + t.id]) {
+      seen['d:' + t.id] = now;
+      pushNotification('deadline', `Due soon: ${t.title}`, deadlineInfo(t).label, { taskId: t.id });
+    }
+  });
+}
+
+/* notification wiring */
+$('#notifBtn').onclick = (e) => { e.stopPropagation(); toggleNotifPanel(); };
+$('#notifSettings').onclick = (e) => {
+  e.stopPropagation();
+  ui.notifSettings = !ui.notifSettings;
+  renderNotifPanel();
+};
+$('#notifClear').onclick = (e) => {
+  e.stopPropagation();
+  db.notifications.forEach(n => n.read = true);
+  save(); updateNotifBadge();
+  if (ui.notifSettings) renderNotifSettings(); else renderNotifPanel();
+};
+$('#notifBody').addEventListener('click', (e) => {
+  const item = e.target.closest('.notif-item');
+  if (item) {
+    const n = db.notifications.find(x => x.id === item.dataset.notifId);
+    if (n) { n.read = true; save(); updateNotifBadge(); }
+    if (item.dataset.taskId) {
+      const t = db.tasks.find(x => x.id === item.dataset.taskId);
+      if (t) openWizard(t.id);
+    }
+    toggleNotifPanel();
+    return;
+  }
+  const map = { nsEnabled: 'enabled', nsDeadline: 'deadline', nsOverdue: 'overdue' };
+  for (const id in map) {
+    if (e.target.closest('#' + id)) {
+      const key = map[id];
+      db.notifSettings[key] = !db.notifSettings[key];
+      save(); renderNotifSettings();
+      if (key === 'enabled' && db.notifSettings.enabled) checkDeadlines();
+      return;
+    }
+  }
+  if (e.target.closest('#nsDesktop')) {
+    if (!('Notification' in window)) return;
+    if (Notification.permission === 'granted') {
+      db.notifSettings.desktop = !db.notifSettings.desktop;
+      save(); renderNotifSettings();
+    } else {
+      Notification.requestPermission().then(p => {
+        db.notifSettings.desktop = p === 'granted';
+        save(); renderNotifSettings();
+      });
+    }
+  }
+});
+$('#notifBody').addEventListener('change', (e) => {
+  if (e.target.id === 'nsLead') {
+    db.notifSettings.lead = Number(e.target.value);
+    db.notifSettings.seen = {};
+    save();
+  }
+});
+document.addEventListener('click', (e) => {
+  if (ui.notifOpen && !e.target.closest('.notif-wrap')) {
+    ui.notifOpen = false;
+    $('#notifPanel').classList.remove('open');
+    $('#notifBtn').setAttribute('aria-expanded', 'false');
+  }
+});
 
 /* =========================================================
    shortcuts + boot
@@ -1273,8 +1528,11 @@ window.addEventListener('resize', () => { if (ui.tab === 'insights') renderInsig
 applyTheme();
 setMode('focus');
 renderAll();
+updateNotifBadge();
+checkDeadlines();
 if (!canStore) setTimeout(() => toast('Storage unavailable — changes are temporary'), 600);
 setInterval(() => { if (ui.tab === 'matrix') renderMatrix(); }, 60000); // keep deadline labels fresh
+setInterval(checkDeadlines, 30000); // deadline / overdue watcher
 </script>
 </body>
 </html>
